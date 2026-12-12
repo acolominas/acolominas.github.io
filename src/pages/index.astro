@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { profile, experience, skills, education, certifications, languages } from '../data/profile';
+import { profile, experience, diagrams, skills, education, certifications, languages } from '../data/profile';
 
 const key = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
 const title = `${profile.name} · ${profile.title}`;
@@ -42,7 +42,7 @@ const norm = (s: string) => s.toLowerCase();
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
     <script is:inline>
       const t = localStorage.getItem('theme');
-      if (t) document.documentElement.dataset.theme = t;
+      if (t === 'light') document.documentElement.dataset.theme = 'light';
     </script>
   </head>
   <body>
@@ -51,6 +51,7 @@ const norm = (s: string) => s.toLowerCase();
       <nav aria-label="Primary">
         <a href="#about">About</a>
         <a href="#experience">Experience</a>
+        <a href="#architecture">Architecture</a>
         <a href="#skills">Skills</a>
         {posts.length > 0 && <a href="#writing">Writing</a>}
         <a href="#education">Education</a>
@@ -118,6 +119,21 @@ const norm = (s: string) => s.toLowerCase();
         </ol>
       </section>
 
+      <section id="architecture" class="reveal">
+        <h2>Architecture</h2>
+        <p class="hint">Diagrams as code, rendered with Mermaid.</p>
+        <div class="diagrams">
+          {diagrams.map((d) => (
+            <figure class="diagram" style="margin:0">
+              <h3>{d.title}</h3>
+              <div class="render" data-code={d.code} role="img" aria-label={d.caption}>Loading diagram…</div>
+              <figcaption class="hint">{d.caption}</figcaption>
+              <details class="src-toggle"><summary>view source</summary><pre class="code"><code>{d.code}</code></pre></details>
+            </figure>
+          ))}
+        </div>
+      </section>
+
       <section id="skills" class="reveal">
         <h2>Skills</h2>
         <div class="skills">
@@ -179,12 +195,45 @@ const norm = (s: string) => s.toLowerCase();
     </footer>
 
     <script>
+      // diagrams (Mermaid is loaded lazily, only when the section is near the viewport)
+      let mermaid: any = null;
+      let n = 0;
+      const css = (v: string) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+      async function drawDiagrams() {
+        if (!mermaid) return;
+        mermaid.initialize({
+          startOnLoad: false,
+          securityLevel: 'strict',
+          theme: 'base',
+          fontFamily: css('--mono'),
+          themeVariables: {
+            background: css('--card'), primaryColor: css('--card'), primaryTextColor: css('--fg'),
+            primaryBorderColor: css('--accent'), lineColor: css('--muted'), secondaryColor: css('--hl'),
+            tertiaryColor: css('--bg'), clusterBkg: css('--bg'), clusterBorder: css('--line'),
+            edgeLabelBackground: css('--card'), textColor: css('--fg'),
+          },
+        });
+        for (const el of document.querySelectorAll<HTMLElement>('.diagram .render')) {
+          try {
+            const { svg } = await mermaid.render('mmd' + n++, el.dataset.code!);
+            el.innerHTML = svg;
+          } catch { el.textContent = 'Could not render diagram — see source below.'; }
+        }
+      }
+      const dio = new IntersectionObserver(async (es) => {
+        if (!es.some((e) => e.isIntersecting)) return;
+        dio.disconnect();
+        mermaid = (await import('mermaid')).default;
+        drawDiagrams();
+      }, { rootMargin: '400px' });
+      dio.observe(document.getElementById('architecture')!);
+
       // theme
       const root = document.documentElement;
       document.getElementById('theme')!.addEventListener('click', () => {
-        const dark = root.dataset.theme === 'dark' || (!root.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
-        root.dataset.theme = dark ? 'light' : 'dark';
+        root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
         localStorage.setItem('theme', root.dataset.theme);
+        drawDiagrams();
       });
 
       // skill filter

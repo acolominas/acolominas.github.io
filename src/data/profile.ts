@@ -137,6 +137,34 @@ export const experience: Job[] = [
   },
 ];
 
+export const diagrams = [
+  {
+    title: 'infra-change.mmd',
+    caption: 'Every infrastructure change is validated read-only in CI before a human applies it.',
+    code: `flowchart LR
+  PR[Pull request] --> CI
+  subgraph CI[GitHub Actions]
+    direction TB
+    L[fmt · TFLint · Checkov] --> P[terraform plan<br/>read-only]
+  end
+  CI -. Workload Identity Federation .-> C[(GCP · AWS)]
+  P --> R{Human review}
+  R -->|approved| A[terraform apply]
+  A --> C`,
+  },
+  {
+    title: 'maupilot.mmd',
+    caption: 'MauPilot: AI-assisted SRE, read-only by default and human-approved for every write.',
+    code: `flowchart LR
+  AL[Alert] --> AG[MauPilot agent<br/>project-scoped]
+  AG -->|read-only| S[GCP · AWS · GitHub]
+  S --> E[Evidence]
+  E --> H[Engineer]
+  AG -->|proposes change| H
+  H -->|approves| W[Change applied]`,
+  },
+];
+
 export const skills: Record<string, string[]> = {
   Cloud: ['Google Cloud', 'AWS', 'Cloud Run', 'EKS', 'ECS', 'Lambda', 'CloudFront'],
   'Infrastructure as Code': ['Terraform', 'TFLint', 'Checkov', 'Ansible', 'Helm'],
