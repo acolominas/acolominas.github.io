@@ -93,7 +93,7 @@ const norm = (s: string) => s.toLowerCase();
         <ol class="timeline">
           {experience.map((j, i) => (
             <li class="job" data-tech={j.tech.map(norm).join('|')}>
-              <details open={i < 2}>
+              <details open={i === 0}>
                 <summary>
                   <span class="period">{j.period}</span>
                   <span class="what"><strong>{j.role}</strong><span class="co">{j.company}{j.location ? ` · ${j.location}` : ''}</span></span>
