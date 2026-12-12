@@ -6,10 +6,14 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "design:check": "astro build && impeccable detect dist/index.html"
   },
   "dependencies": {
     "astro": "^7.5.1",
     "mermaid": "^12.4.1"
+  },
+  "devDependencies": {
+    "impeccable": "^4.13.11"
   }
 }
