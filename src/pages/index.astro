@@ -20,6 +20,7 @@ let posts: Post[] = [];
 try {
   const res = await fetch('https://dev.to/api/articles?username=acolominas&per_page=4');
   if (res.ok) posts = await res.json();
+  posts = posts.map((p) => ({ ...p, title: p.title.replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, '').replace(/\s{2,}/g, ' ').trim() }));
 } catch {}
 const norm = (s: string) => s.toLowerCase();
 ---

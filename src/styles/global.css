@@ -30,7 +30,13 @@ main, .nav, footer { max-width: var(--max); margin: 0 auto; padding-inline: 1.25
   max-width: none; padding-inline: max(1.25rem, calc((100vw - var(--max)) / 2 + 1.25rem));
   border-bottom: 1px solid var(--line);
 }
-.nav nav { display: flex; gap: 1.1rem; align-items: center; font-size: .92rem; flex-wrap: wrap; justify-content: flex-end; }
+.nav nav { display: flex; gap: 1.1rem; align-items: center; font-size: .92rem; white-space: nowrap; overflow-x: auto; scrollbar-width: none; }
+.nav nav::-webkit-scrollbar { display: none; }
+@media (max-width: 30rem) {
+  .nav { gap: .75rem; }
+  .nav nav { gap: .9rem; font-size: .88rem; overflow: visible; }
+  .nav nav a[href='#about'], .nav nav a[href='#education'] { display: none; }
+}
 .nav a { color: var(--muted); text-decoration: none; }
 .nav a:hover, .brand { color: var(--fg); }
 .brand { font-weight: 700; letter-spacing: .04em; }
