@@ -1,0 +1,213 @@
+---
+import '../styles/global.css';
+import { profile, experience, skills, education, certifications, languages } from '../data/profile';
+
+const key = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
+const title = `${profile.name} · ${profile.title}`;
+const description = `${profile.title} in ${profile.location}. ${profile.tagline}`;
+const url = 'https://acolominas.github.io/';
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  jobTitle: profile.title,
+  url,
+  address: { '@type': 'PostalAddress', addressLocality: 'Barcelona', addressCountry: 'ES' },
+  sameAs: [profile.links.github, profile.links.linkedin],
+};
+const norm = (s: string) => s.toLowerCase();
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="color-scheme" content="light dark" />
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+    <script is:inline>
+      const t = localStorage.getItem('theme');
+      if (t) document.documentElement.dataset.theme = t;
+    </script>
+  </head>
+  <body>
+    <header class="nav">
+      <a href="#top" class="brand">AC</a>
+      <nav aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+        <button id="theme" type="button" aria-label="Toggle dark mode">◐</button>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <p class="eyebrow">{profile.location}</p>
+        <h1>{profile.name}</h1>
+        <p class="role">{profile.title}</p>
+        <p class="lead">{profile.tagline}</p>
+        <div class="actions">
+          <a class="btn primary" href="/cv.pdf" download>Download CV</a>
+          <a class="btn" href="#contact">Contact me</a>
+        </div>
+        <ul class="social">
+          <li><a href={profile.links.linkedin} rel="me noopener">LinkedIn</a></li>
+          <li><a href={profile.links.github} rel="me noopener">GitHub</a></li>
+          <li><a href={profile.links.strava} rel="me noopener">Strava</a></li>
+        </ul>
+      </section>
+
+      <section id="about" class="reveal">
+        <h2>About</h2>
+        {profile.about.map((p) => <p>{p}</p>)}
+        <article class="featured">
+          <p class="eyebrow">Featured project</p>
+          <h3>{profile.featured.name}</h3>
+          <p>{profile.featured.summary}</p>
+          <ul class="tags">{profile.featured.tags.map((t) => <li>{t}</li>)}</ul>
+        </article>
+      </section>
+
+      <section id="experience" class="reveal">
+        <h2>Experience</h2>
+        <p class="hint" id="filter-hint">Pick a skill below or in the Skills section to highlight where I've used it.</p>
+        <ol class="timeline">
+          {experience.map((j, i) => (
+            <li class="job" data-tech={j.tech.map(norm).join('|')}>
+              <details open={i < 2}>
+                <summary>
+                  <span class="period">{j.period}</span>
+                  <span class="what"><strong>{j.role}</strong><span class="co">{j.company}{j.location ? ` · ${j.location}` : ''}</span></span>
+                </summary>
+                <div class="body">
+                  {j.summary && <p>{j.summary}</p>}
+                  {j.highlights && <ul>{j.highlights.map((h) => <li>{h}</li>)}</ul>}
+                  {j.tech.length > 0 && (
+                    <ul class="tags">{j.tech.map((t) => <li><button type="button" class="chip" data-skill={norm(t)}>{t}</button></li>)}</ul>
+                  )}
+                </div>
+              </details>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section id="skills" class="reveal">
+        <h2>Skills</h2>
+        <div class="skills">
+          {Object.entries(skills).map(([group, items]) => (
+            <div>
+              <h3>{group}</h3>
+              <ul class="tags">{items.map((s) => <li><button type="button" class="chip" data-skill={norm(s)}>{s}</button></li>)}</ul>
+            </div>
+          ))}
+        </div>
+        <button id="clear" class="btn small" type="button" hidden>Clear filter</button>
+      </section>
+
+      <section id="education" class="reveal">
+        <h2>Education &amp; certifications</h2>
+        <ul class="plain">
+          {education.map((e) => (
+            <li><strong>{e.title}</strong><span class="co">{e.place} · {e.period}</span></li>
+          ))}
+        </ul>
+        <h3>Certifications</h3>
+        <ul class="tags">{certifications.map((c) => <li><span class="chip static">{c}</span></li>)}</ul>
+        <h3>Languages</h3>
+        <ul class="tags">{languages.map(([l, lvl]) => <li><span class="chip static">{l} · {lvl}</span></li>)}</ul>
+      </section>
+
+      <section id="contact" class="reveal">
+        <h2>Contact</h2>
+        <p>Open to new opportunities. Send me a message and I'll reply by email.</p>
+        <form id="form" novalidate data-key={key}>
+          <label>Name<input name="name" required autocomplete="name" /></label>
+          <label>Email<input name="email" type="email" required autocomplete="email" /></label>
+          <label>Message<textarea name="message" rows="5" required></textarea></label>
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <button class="btn primary" type="submit">Send message</button>
+          <p id="status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <p>© {new Date().getFullYear()} {profile.name}</p>
+    </footer>
+
+    <script>
+      // theme
+      const root = document.documentElement;
+      document.getElementById('theme')!.addEventListener('click', () => {
+        const dark = root.dataset.theme === 'dark' || (!root.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
+        root.dataset.theme = dark ? 'light' : 'dark';
+        localStorage.setItem('theme', root.dataset.theme);
+      });
+
+      // skill filter
+      const jobs = [...document.querySelectorAll<HTMLElement>('.job')];
+      const chips = [...document.querySelectorAll<HTMLElement>('.chip[data-skill]')];
+      const clear = document.getElementById('clear') as HTMLButtonElement;
+      const hint = document.getElementById('filter-hint')!;
+      const base = hint.textContent!;
+      let active: string | null = null;
+      function apply() {
+        chips.forEach((c) => c.classList.toggle('on', c.dataset.skill === active));
+        let n = 0;
+        jobs.forEach((j) => {
+          const hit = !!active && (j.dataset.tech ?? '').split('|').includes(active);
+          j.classList.toggle('match', hit);
+          j.classList.toggle('dim', !!active && !hit);
+          if (hit) { n++; j.querySelector('details')!.open = true; }
+        });
+        clear.hidden = !active;
+        hint.textContent = active ? `${n} role${n === 1 ? '' : 's'} using “${active}”.` : base;
+      }
+      chips.forEach((c) => c.addEventListener('click', () => {
+        active = active === c.dataset.skill ? null : c.dataset.skill!;
+        apply();
+      }));
+      clear.addEventListener('click', () => { active = null; apply(); });
+
+      // reveal on scroll
+      const io = new IntersectionObserver((es) => es.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      }), { threshold: 0.08 });
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+      // contact form (Web3Forms)
+      const form = document.getElementById('form') as HTMLFormElement;
+      const status = document.getElementById('status')!;
+      form.addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        if (!form.checkValidity()) { status.textContent = 'Please fill in all fields with a valid email.'; return; }
+        const key = form.dataset.key;
+        if (!key) { status.textContent = 'The contact form is not configured yet.'; return; }
+        const data = new FormData(form);
+        data.append('access_key', key);
+        data.append('subject', 'New message from acolominas.github.io');
+        status.textContent = 'Sending…';
+        try {
+          const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: data });
+          const j = await r.json();
+          if (j.success) { form.reset(); status.textContent = 'Thanks! Your message has been sent.'; }
+          else status.textContent = 'Something went wrong. Please try again or reach me on LinkedIn.';
+        } catch {
+          status.textContent = 'Network error. Please try again or reach me on LinkedIn.';
+        }
+      });
+    </script>
+  </body>
+</html>
