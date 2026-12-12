@@ -87,6 +87,9 @@ details[open] summary::after { content: '–'; }
 .body li { margin-bottom: .3rem; }
 .skills { display: grid; gap: .25rem 2rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
 .plain li { margin-bottom: .8rem; }
+.posts li { display: grid; gap: .1rem; }
+.posts a { text-decoration: none; }
+.posts a:hover { text-decoration: underline; }
 form { display: grid; gap: 1rem; max-width: 32rem; }
 label { display: grid; gap: .3rem; font-size: .9rem; color: var(--muted); }
 input, textarea {

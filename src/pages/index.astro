@@ -15,6 +15,12 @@ const ld = {
   address: { '@type': 'PostalAddress', addressLocality: 'Barcelona', addressCountry: 'ES' },
   sameAs: [profile.links.github, profile.links.linkedin],
 };
+type Post = { title: string; description: string; url: string; readable_publish_date: string };
+let posts: Post[] = [];
+try {
+  const res = await fetch('https://dev.to/api/articles?username=acolominas&per_page=4');
+  if (res.ok) posts = await res.json();
+} catch {}
 const norm = (s: string) => s.toLowerCase();
 ---
 <!doctype html>
@@ -45,6 +51,7 @@ const norm = (s: string) => s.toLowerCase();
         <a href="#about">About</a>
         <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
+        {posts.length > 0 && <a href="#writing">Writing</a>}
         <a href="#education">Education</a>
         <a href="#contact">Contact</a>
         <button id="theme" type="button" aria-label="Toggle dark mode">◐</button>
@@ -64,6 +71,7 @@ const norm = (s: string) => s.toLowerCase();
         <ul class="social">
           <li><a href={profile.links.linkedin} rel="me noopener">LinkedIn</a></li>
           <li><a href={profile.links.github} rel="me noopener">GitHub</a></li>
+          <li><a href={profile.links.devto} rel="me noopener">DEV</a></li>
           <li><a href={profile.links.strava} rel="me noopener">Strava</a></li>
         </ul>
       </section>
@@ -115,6 +123,22 @@ const norm = (s: string) => s.toLowerCase();
         </div>
         <button id="clear" class="btn small" type="button" hidden>Clear filter</button>
       </section>
+
+      {posts.length > 0 && (
+        <section id="writing" class="reveal">
+          <h2>Writing</h2>
+          <ul class="plain posts">
+            {posts.map((p) => (
+              <li>
+                <a href={p.url} rel="noopener"><strong>{p.title}</strong></a>
+                <span class="co">{p.readable_publish_date}</span>
+                <span>{p.description}</span>
+              </li>
+            ))}
+          </ul>
+          <a href={profile.links.devto} rel="noopener">More on dev.to →</a>
+        </section>
+      )}
 
       <section id="education" class="reveal">
         <h2>Education &amp; certifications</h2>

@@ -3,6 +3,8 @@ on:
   push:
     branches: [master]
   workflow_dispatch:
+  schedule:
+    - cron: '0 6 * * 1'  # weekly rebuild to refresh dev.to posts
 permissions:
   contents: read
   pages: write

@@ -6,6 +6,7 @@ export const profile = {
   links: {
     github: 'https://github.com/acolominas',
     linkedin: 'https://www.linkedin.com/in/arnaucolominas/',
+    devto: 'https://dev.to/acolominas',
     strava: 'https://www.strava.com/athletes/15630465',
   },
   about: [
