@@ -39,7 +39,7 @@ export const experience: Job[] = [
   {
     company: 'MAU · Leadtech Group',
     role: 'Site Reliability Engineer',
-    period: 'Dec 2026 – Present',
+    period: 'Dec 2026 to Present',
     start: 2026,
     url: 'https://mau.io/',
     groupUrl: 'https://leadtech.com/',
@@ -63,7 +63,7 @@ export const experience: Job[] = [
   {
     company: 'Revup Payments · Leadtech Group',
     role: 'Senior DevOps / Site Reliability Engineer',
-    period: 'Dec 2023 – Dec 2026',
+    period: 'Dec 2023 to Dec 2026',
     start: 2023,
     url: 'https://www.revuppayments.com/',
     groupUrl: 'https://leadtech.com/',
@@ -86,7 +86,7 @@ export const experience: Job[] = [
   {
     company: 'SIGNA Sports United',
     role: 'AWS DevOps Engineer',
-    period: 'Mar 2022 – Dec 2023',
+    period: 'Mar 2022 to Dec 2023',
     start: 2022,
     summary:
       'DevOps department: helping developers day to day, adding tools and improving the application lifecycle in a modular way. Built small, reusable and secure Terraform modules and designed the AWS cloud strategy for a decentralised, multi-account ecosystem.',
@@ -95,7 +95,7 @@ export const experience: Job[] = [
   {
     company: 'Linke Information Technology',
     role: 'AWS Cloud Engineer',
-    period: 'Sep 2019 – Mar 2022',
+    period: 'Sep 2019 to Mar 2022',
     start: 2019,
     location: 'Barcelona',
     summary: 'AWS MSP systems engineer: cloud infrastructure administration and incident resolution on AWS.',
@@ -104,7 +104,7 @@ export const experience: Job[] = [
   {
     company: 'Nexica',
     role: 'System Engineer, PMO',
-    period: 'May 2018 – Sep 2019',
+    period: 'May 2018 to Sep 2019',
     start: 2018,
     location: 'Barcelona',
     summary: 'Systems engineer in the projects area: deployment and documentation of cloud infrastructure and services for clients, including cloud migrations.',
@@ -113,7 +113,7 @@ export const experience: Job[] = [
   {
     company: 'CSUC',
     role: 'Intern, ICT Services',
-    period: 'Dec 2015 – May 2018',
+    period: 'Dec 2015 to May 2018',
     start: 2015,
     location: 'Barcelona',
     summary: 'Consorci de Serveis Universitaris de Catalunya. Virtualisation, containers and private cloud.',
@@ -122,7 +122,7 @@ export const experience: Job[] = [
   {
     company: 'Universitat Politècnica de Catalunya',
     role: 'Intern, ETSEIB IT Services',
-    period: 'Oct 2014 – Dec 2015',
+    period: 'Oct 2014 to Dec 2015',
     start: 2014,
     location: 'Barcelona',
     tech: [],
@@ -130,7 +130,7 @@ export const experience: Job[] = [
   {
     company: 'Indra · Oesia',
     role: 'Airport IT Support (Barcelona Airport)',
-    period: 'Nov 2012 – Sep 2013',
+    period: 'Nov 2012 to Sep 2013',
     start: 2012,
     location: 'El Prat',
     tech: [],
@@ -176,8 +176,8 @@ export const skills: Record<string, string[]> = {
 };
 
 export const education = [
-  { title: "Bachelor's degree in Informatics Engineering (IT)", place: 'Universitat Politècnica de Catalunya', period: '2012 – 2018' },
-  { title: 'CFGS Network Computer Systems Administration (ASIX)', place: 'IES-SEP Esteve Terradas', period: '2010 – 2012' },
+  { title: "Bachelor's degree in Informatics Engineering (IT)", place: 'Universitat Politècnica de Catalunya', period: '2012 to 2018' },
+  { title: 'CFGS Network Computer Systems Administration (ASIX)', place: 'IES-SEP Esteve Terradas', period: '2010 to 2012' },
 ];
 
 export const certifications = ['GitOps Fundamentals', 'GitOps at Scale', 'Commvault Certified Professional'];

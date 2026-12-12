@@ -62,9 +62,8 @@ const norm = (s: string) => s.toLowerCase();
 
     <main id="top">
       <section class="hero">
-        <p class="eyebrow">{profile.location}</p>
         <h1>{profile.name}</h1>
-        <p class="role">{profile.title}</p>
+        <p class="role">{profile.title} · {profile.location}</p>
         <p class="lead">{profile.tagline}</p>
         <div class="actions">
           <a class="btn primary" href="/cv.pdf" download>Download CV</a>
@@ -217,7 +216,7 @@ const norm = (s: string) => s.toLowerCase();
           try {
             const { svg } = await mermaid.render('mmd' + n++, el.dataset.code!);
             el.innerHTML = svg;
-          } catch { el.textContent = 'Could not render diagram — see source below.'; }
+          } catch { el.textContent = 'Could not render diagram. See source below.'; }
         }
       }
       const dio = new IntersectionObserver(async (es) => {
