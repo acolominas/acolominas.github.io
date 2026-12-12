@@ -112,19 +112,9 @@ footer { padding-block: 3rem; color: var(--muted); font-size: .85rem; border-top
 }
 @media print { .nav, form, #theme { display: none; } }
 
-/* terminal / docs aesthetic */
-.eyebrow, .period, .co, .hint, .chip, .tags > li:not(:has(*)), .nav nav, .brand, .btn, .social, label, #status, footer, .site, summary::after, .role, .src-toggle {
-  font-family: var(--mono);
-}
-.eyebrow { text-transform: none; letter-spacing: 0; }
-.eyebrow::before { content: '$ '; color: var(--accent); }
-h2::before { content: '## '; color: var(--accent); font-family: var(--mono); font-weight: 400; }
-h2 { font-family: var(--mono); font-size: 1.3rem; }
-h1 { font-family: var(--mono); letter-spacing: -.03em; }
-.role::before { content: '> '; }
-.brand::before { content: '~/'; color: var(--accent); }
-.brand { text-transform: lowercase; margin-right: 1rem; }
-.btn { border-radius: .35rem; }
+/* subtle technical accents: monospace only for small metadata */
+.period, .chip, .tags > li:not(:has(*)), .diagram h3, .src-toggle { font-family: var(--mono); }
+.eyebrow { text-transform: uppercase; letter-spacing: .1em; }
 .diagrams { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); }
 .diagram { border: 1px solid var(--line); border-radius: .5rem; background: var(--card); padding: 1rem; }
 .diagram h3 { margin: 0 0 .75rem; font-family: var(--mono); font-size: .9rem; font-weight: 600; }
@@ -137,8 +127,7 @@ pre.code {
   background: var(--bg); border: 1px solid var(--line); border-radius: .35rem; color: var(--fg);
 }
 @media (max-width: 40rem) {
-  .brand { margin-right: 0; }
-  .nav nav { gap: .7rem; font-size: .8rem; }
+  .nav nav { gap: .8rem; font-size: .85rem; }
   .diagram .render { display: block; }
   .diagram .render svg { min-width: 36rem; }
 }
