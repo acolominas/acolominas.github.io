@@ -28,6 +28,7 @@ export type Job = {
   period: string;
   start: number;
   location?: string;
+  url?: string;
   summary?: string;
   highlights?: string[];
   tech: string[];
@@ -39,6 +40,7 @@ export const experience: Job[] = [
     role: 'Site Reliability Engineer',
     period: 'Dec 2026 – Present',
     start: 2026,
+    url: 'https://mau.io/',
     location: 'Barcelona',
     summary:
       'MAU builds an AI Lab, web apps and utility products across several brands. I run a reliable, secure and cost-aware platform across Google Cloud (primary), AWS and GitHub.',
@@ -61,6 +63,7 @@ export const experience: Job[] = [
     role: 'Senior DevOps / Site Reliability Engineer',
     period: 'Dec 2023 – Dec 2026',
     start: 2023,
+    url: 'https://www.revuppayments.com/',
     location: 'Barcelona',
     summary:
       "Designed and evolved a secure, scalable and highly available AWS platform powering a cloud-native payment solution used by engineering teams to deliver software reliably.",
