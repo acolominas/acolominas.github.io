@@ -99,7 +99,12 @@ const norm = (s: string) => s.toLowerCase();
                   <span class="what"><strong>{j.role}</strong><span class="co">{j.company}{j.location ? ` · ${j.location}` : ''}</span></span>
                 </summary>
                 <div class="body">
-                  {j.url && <p class="site"><a href={j.url} rel="noopener">{new URL(j.url).hostname.replace('www.', '')} ↗</a></p>}
+                  {j.url && (
+                    <p class="site">
+                      <a href={j.url} rel="noopener">{new URL(j.url).hostname.replace('www.', '')} ↗</a>
+                      {j.groupUrl && <> · <a href={j.groupUrl} rel="noopener">{new URL(j.groupUrl).hostname.replace('www.', '')} ↗</a></>}
+                    </p>
+                  )}
                   {j.summary && <p>{j.summary}</p>}
                   {j.highlights && <ul>{j.highlights.map((h) => <li>{h}</li>)}</ul>}
                   {j.tech.length > 0 && (
