@@ -1,0 +1,341 @@
+---
+import '../styles/global.css';
+import { existsSync } from 'node:fs';
+import { content, jobs, skills, diagrams, certifications, links, name, shortName, initials, siteUrl, langs, langNames, type Lang } from '../data';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = content[lang];
+const ui = t.ui;
+
+const photo = ['photo.webp', 'photo.jpg', 'photo.png'].find((f) => existsSync(`public/${f}`));
+const key = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
+const url = `${siteUrl}/${lang}/`;
+
+type Post = { title: string; description: string; url: string; readable_publish_date: string };
+let posts: Post[] = [];
+try {
+  const res = await fetch('https://dev.to/api/articles?username=acolominas&per_page=4');
+  if (res.ok) posts = await res.json();
+  posts = posts.map((p) => ({ ...p, title: p.title.replace(/[\p{Extended_Pictographic}️‍]/gu, '').replace(/\s{2,}/g, ' ').trim() }));
+} catch {}
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name,
+  jobTitle: 'Senior Platform Engineer',
+  url,
+  inLanguage: t.htmlLang,
+  address: { '@type': 'PostalAddress', addressLocality: 'Barcelona', addressCountry: 'ES' },
+  sameAs: [links.github, links.linkedin, links.devto],
+};
+const norm = (s: string) => s.toLowerCase();
+const i18n = {
+  loading: ui.loadingDiagram, diagramError: ui.diagramError, filterHint: ui.filterHint, filterOne: ui.filterOne, filterMany: ui.filterMany,
+  invalid: ui.formInvalid, notConfigured: ui.formNotConfigured, sending: ui.sending, sent: ui.sent, error: ui.formError, network: ui.formNetwork, subject: ui.mailSubject,
+};
+const [firstName, ...rest] = shortName.split(' ');
+---
+<!doctype html>
+<html lang={t.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.title}</title>
+    <meta name="description" content={t.description} />
+    <link rel="canonical" href={url} />
+    {langs.map((l) => <link rel="alternate" hreflang={l} href={`${siteUrl}/${l}/`} />)}
+    <link rel="alternate" hreflang="x-default" href={`${siteUrl}/en/`} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={t.title} />
+    <meta property="og:description" content={t.description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:locale" content={t.locale} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="color-scheme" content="dark light" />
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+    <script is:inline>
+      if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
+    </script>
+  </head>
+  <body>
+    <header class="nav">
+      <a href="#top" class="who">
+        <span class="avatar">{photo ? <img src={`/${photo}`} alt="" width="32" height="32" /> : initials}</span>
+        <span class="who-name">{shortName}</span>
+      </a>
+      <nav aria-label="Primary" class="links">
+        <a href="#experience">{ui.nav.experience}</a>
+        <a href="#projects">{ui.nav.projects}</a>
+        <a href="#architecture">{ui.nav.architecture}</a>
+        <a href="#skills">{ui.nav.skills}</a>
+        {posts.length > 0 && <a href="#writing">{ui.nav.writing}</a>}
+        <a href="#contact" class="keep">{ui.nav.contact}</a>
+      </nav>
+      <div class="tools">
+        <ul class="lang" aria-label={ui.language}>
+          {langs.map((l) => (
+            <li><a href={`/${l}/`} hreflang={l} lang={l} title={langNames[l]} aria-current={l === lang ? 'true' : undefined}>{l.toUpperCase()}</a></li>
+          ))}
+        </ul>
+        <button id="theme" type="button" aria-label={ui.toggleTheme}>◐</button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-text">
+          <h1>{ui.greeting} <span class="accent">{firstName} {rest.join(' ')}</span></h1>
+          <p class="status"><span class="dot" aria-hidden="true"></span>Senior Platform Engineer · {t.location}</p>
+          <p class="lead">{t.tagline}</p>
+          <p class="intro">{t.intro}</p>
+          <div class="actions">
+            <a class="btn primary" href="/cv.pdf" download>{ui.downloadCv}</a>
+            <a class="btn" href="#contact">{ui.contactMe}</a>
+          </div>
+          <ul class="social">
+            <li><a href={links.linkedin} rel="me noopener">LinkedIn</a></li>
+            <li><a href={links.github} rel="me noopener">GitHub</a></li>
+            <li><a href={links.devto} rel="me noopener">DEV</a></li>
+            <li><a href={links.strava} rel="me noopener">Strava</a></li>
+          </ul>
+        </div>
+        <div class="portrait" aria-hidden={photo ? undefined : 'true'}>
+          {photo ? <img src={`/${photo}`} alt={name} width="280" height="280" /> : <span class="monogram">{initials}</span>}
+        </div>
+      </section>
+
+      <section id="about" class="reveal">
+        <h2>{ui.about}</h2>
+        <div class="prose">{t.about.map((p) => <p>{p}</p>)}</div>
+      </section>
+
+      <section id="experience" class="reveal">
+        <h2>{ui.experience}</h2>
+        <p class="hint" id="filter-hint" aria-live="polite">{ui.filterHint}</p>
+        <ol class="timeline">
+          {jobs.map((j, i) => {
+            const jt = t.jobs[j.id];
+            return (
+              <li class="job" data-tech={j.tech.map(norm).join('|')}>
+                <details open={i === 0}>
+                  <summary>
+                    <span class="period">{jt.period}</span>
+                    <span class="what"><strong>{jt.role}</strong><span class="co">{j.company}{j.location ? ` · ${j.location}` : ''}</span></span>
+                  </summary>
+                  <div class="body">
+                    {j.url && (
+                      <p class="site">
+                        <a href={j.url} rel="noopener">{new URL(j.url).hostname.replace('www.', '')} ↗</a>
+                        {j.groupUrl && <> · <a href={j.groupUrl} rel="noopener">{new URL(j.groupUrl).hostname.replace('www.', '')} ↗</a></>}
+                      </p>
+                    )}
+                    {jt.summary && <p>{jt.summary}</p>}
+                    {jt.highlights && (
+                      <>
+                        <p class="label">{ui.highlights}</p>
+                        <ul class="bullets">{jt.highlights.map((h) => <li>{h}</li>)}</ul>
+                      </>
+                    )}
+                    {j.tech.length > 0 && (
+                      <ul class="tags">{j.tech.map((x) => <li><button type="button" class="chip" data-skill={norm(x)}>{x}</button></li>)}</ul>
+                    )}
+                  </div>
+                </details>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+
+      <section id="projects" class="reveal">
+        <h2>{ui.projects}</h2>
+        <div class="cards">
+          {t.projects.map((p) => (
+            <article class="card">
+              <h3>{p.name}</h3>
+              <p>{p.summary}</p>
+              <ul class="tags">{p.tags.map((x) => <li>{x}</li>)}</ul>
+              {p.href && <a class="more" href={p.href}>{ui.nav.architecture} →</a>}
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="architecture" class="reveal">
+        <h2>{ui.architecture}</h2>
+        <p class="hint">{ui.architectureHint}</p>
+        <div class="diagrams">
+          {diagrams.map((d) => (
+            <figure class="diagram">
+              <h3>{d.title}</h3>
+              <div class="render" data-code={d.code} role="img" aria-label={t.diagramCaptions[d.id]}>{ui.loadingDiagram}</div>
+              <figcaption class="hint">{t.diagramCaptions[d.id]}</figcaption>
+              <details class="src-toggle"><summary>{ui.viewSource}</summary><pre class="code"><code>{d.code}</code></pre></details>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <section id="skills" class="reveal">
+        <h2>{ui.skills}</h2>
+        <div class="skills">
+          {Object.entries(skills).map(([group, items]) => (
+            <div>
+              <h3>{t.skillGroups[group]}</h3>
+              <ul class="tags">{items.map((s) => <li><button type="button" class="chip" data-skill={norm(s)}>{s}</button></li>)}</ul>
+            </div>
+          ))}
+        </div>
+        <button id="clear" class="btn small" type="button" hidden>{ui.clearFilter}</button>
+      </section>
+
+      {posts.length > 0 && (
+        <section id="writing" class="reveal">
+          <h2>{ui.writing}</h2>
+          <ul class="plain posts">
+            {posts.map((p) => (
+              <li>
+                <a href={p.url} rel="noopener"><strong>{p.title}</strong></a>
+                <span class="co">{p.readable_publish_date}</span>
+                <span>{p.description}</span>
+              </li>
+            ))}
+          </ul>
+          <a href={links.devto} rel="noopener">{ui.moreOnDev}</a>
+        </section>
+      )}
+
+      <section id="education" class="reveal">
+        <h2>{ui.education}</h2>
+        <ul class="plain">
+          {t.education.map((e) => (
+            <li><strong>{e.title}</strong><span class="co">{e.place} · {e.period}</span></li>
+          ))}
+        </ul>
+        <h3>{ui.certifications}</h3>
+        <ul class="tags">{certifications.map((c) => <li><span class="chip static">{c}</span></li>)}</ul>
+        <h3>{ui.languages}</h3>
+        <ul class="tags">{t.languages.map(([l, lvl]) => <li><span class="chip static">{l} · {lvl}</span></li>)}</ul>
+      </section>
+
+      <section id="contact" class="reveal">
+        <h2>{ui.contact}</h2>
+        <p class="center-text">{ui.contactIntro}</p>
+        <form id="form" novalidate data-key={key}>
+          <label>{ui.formName}<input name="name" required autocomplete="name" /></label>
+          <label>{ui.formEmail}<input name="email" type="email" required autocomplete="email" /></label>
+          <label>{ui.formMessage}<textarea name="message" rows="5" required></textarea></label>
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <button class="btn primary" type="submit">{ui.send}</button>
+          <p id="status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <p>© {new Date().getFullYear()} {name}</p>
+    </footer>
+
+    <script type="application/json" id="i18n" set:html={JSON.stringify(i18n)}></script>
+    <script>
+      const T = JSON.parse(document.getElementById('i18n')!.textContent!);
+      const fmt = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k]));
+
+      // diagrams (Mermaid is loaded lazily, only when the section is near the viewport)
+      let mermaid: any = null;
+      let n = 0;
+      const css = (v: string) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+      async function drawDiagrams() {
+        if (!mermaid) return;
+        mermaid.initialize({
+          startOnLoad: false,
+          securityLevel: 'strict',
+          theme: 'base',
+          fontFamily: css('--mono'),
+          themeVariables: {
+            background: css('--card'), primaryColor: css('--card'), primaryTextColor: css('--fg'),
+            primaryBorderColor: css('--accent'), lineColor: css('--muted'), secondaryColor: css('--hl'),
+            tertiaryColor: css('--bg'), clusterBkg: css('--bg'), clusterBorder: css('--line'),
+            edgeLabelBackground: css('--card'), textColor: css('--fg'),
+          },
+        });
+        for (const el of document.querySelectorAll<HTMLElement>('.diagram .render')) {
+          try {
+            const { svg } = await mermaid.render('mmd' + n++, el.dataset.code!);
+            el.innerHTML = svg;
+          } catch { el.textContent = T.diagramError; }
+        }
+      }
+      const dio = new IntersectionObserver(async (es) => {
+        if (!es.some((e) => e.isIntersecting)) return;
+        dio.disconnect();
+        mermaid = (await import('mermaid')).default;
+        drawDiagrams();
+      }, { rootMargin: '400px' });
+      dio.observe(document.getElementById('architecture')!);
+
+      // theme
+      const root = document.documentElement;
+      document.getElementById('theme')!.addEventListener('click', () => {
+        root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+        localStorage.setItem('theme', root.dataset.theme);
+        drawDiagrams();
+      });
+
+      // skill filter
+      const jobs = [...document.querySelectorAll<HTMLElement>('.job')];
+      const chips = [...document.querySelectorAll<HTMLElement>('.chip[data-skill]')];
+      const clear = document.getElementById('clear') as HTMLButtonElement;
+      const hint = document.getElementById('filter-hint')!;
+      let active: string | null = null;
+      function apply() {
+        chips.forEach((c) => c.classList.toggle('on', c.dataset.skill === active));
+        let count = 0;
+        jobs.forEach((j) => {
+          const hit = !!active && (j.dataset.tech ?? '').split('|').includes(active);
+          j.classList.toggle('match', hit);
+          j.classList.toggle('dim', !!active && !hit);
+          if (hit) { count++; j.querySelector('details')!.open = true; }
+        });
+        clear.hidden = !active;
+        hint.textContent = active ? fmt(count === 1 ? T.filterOne : T.filterMany, { n: count, skill: active }) : T.filterHint;
+      }
+      chips.forEach((c) => c.addEventListener('click', () => {
+        active = active === c.dataset.skill ? null : c.dataset.skill!;
+        apply();
+      }));
+      clear.addEventListener('click', () => { active = null; apply(); });
+
+      // reveal on scroll
+      const io = new IntersectionObserver((es) => es.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      }), { threshold: 0.08 });
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+      // contact form (Web3Forms)
+      const form = document.getElementById('form') as HTMLFormElement;
+      const status = document.getElementById('status')!;
+      form.addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        if (!form.checkValidity()) { status.textContent = T.invalid; return; }
+        const key = form.dataset.key;
+        if (!key) { status.textContent = T.notConfigured; return; }
+        const data = new FormData(form);
+        data.append('access_key', key);
+        data.append('subject', T.subject);
+        status.textContent = T.sending;
+        try {
+          const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: data });
+          const j = await r.json();
+          if (j.success) { form.reset(); status.textContent = T.sent; }
+          else status.textContent = T.error;
+        } catch {
+          status.textContent = T.network;
+        }
+      });
+    </script>
+  </body>
+</html>
