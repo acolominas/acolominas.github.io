@@ -67,9 +67,9 @@ const [firstName, ...rest] = shortName.split(' ');
         <span class="who-name">{shortName}</span>
       </a>
       <nav aria-label="Primary" class="links">
-        <a href="#experience">{ui.nav.experience}</a>
         <a href="#projects">{ui.nav.projects}</a>
         <a href="#architecture">{ui.nav.architecture}</a>
+        <a href="#experience">{ui.nav.experience}</a>
         <a href="#skills">{ui.nav.skills}</a>
         {posts.length > 0 && <a href="#writing">{ui.nav.writing}</a>}
         <a href="#contact" class="keep">{ui.nav.contact}</a>
@@ -85,7 +85,7 @@ const [firstName, ...rest] = shortName.split(' ');
     </header>
 
     <main id="top">
-      <section class="hero">
+      <div class="hero">
         <div class="hero-text">
           <h1>{ui.greeting} <span class="accent">{firstName} {rest.join(' ')}</span></h1>
           <p class="status"><span class="dot" aria-hidden="true"></span>Senior Platform Engineer · {t.location}</p>
@@ -105,11 +105,40 @@ const [firstName, ...rest] = shortName.split(' ');
         <div class="portrait" aria-hidden={photo ? undefined : 'true'}>
           {photo ? <img src={`/${photo}`} alt={name} width="280" height="280" /> : <span class="monogram">{initials}</span>}
         </div>
-      </section>
+      </div>
 
       <section id="about" class="reveal">
         <h2>{ui.about}</h2>
         <div class="prose">{t.about.map((p) => <p>{p}</p>)}</div>
+      </section>
+
+      <section id="projects" class="reveal">
+        <h2>{ui.projects}</h2>
+        <div class="cards">
+          {t.projects.map((p) => (
+            <article class="card">
+              <h3>{p.name}</h3>
+              <p>{p.summary}</p>
+              <ul class="tags">{p.tags.map((x) => <li>{x}</li>)}</ul>
+              {p.href && <a class="more" href={p.href}>{ui.nav.architecture} →</a>}
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="architecture" class="reveal">
+        <h2>{ui.architecture}</h2>
+        <p class="hint">{ui.architectureHint}</p>
+        <div class="diagrams">
+          {diagrams.map((d) => (
+            <figure class="diagram">
+              <h3>{d.title}</h3>
+              <div class="render" data-code={d.code} role="img" aria-label={t.diagramCaptions[d.id]}>{ui.loadingDiagram}</div>
+              <figcaption class="hint">{t.diagramCaptions[d.id]}</figcaption>
+              <details class="src-toggle"><summary>{ui.viewSource}</summary><pre class="code"><code>{d.code}</code></pre></details>
+            </figure>
+          ))}
+        </div>
       </section>
 
       <section id="experience" class="reveal">
@@ -150,35 +179,6 @@ const [firstName, ...rest] = shortName.split(' ');
         </ol>
       </section>
 
-      <section id="projects" class="reveal">
-        <h2>{ui.projects}</h2>
-        <div class="cards">
-          {t.projects.map((p) => (
-            <article class="card">
-              <h3>{p.name}</h3>
-              <p>{p.summary}</p>
-              <ul class="tags">{p.tags.map((x) => <li>{x}</li>)}</ul>
-              {p.href && <a class="more" href={p.href}>{ui.nav.architecture} →</a>}
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section id="architecture" class="reveal">
-        <h2>{ui.architecture}</h2>
-        <p class="hint">{ui.architectureHint}</p>
-        <div class="diagrams">
-          {diagrams.map((d) => (
-            <figure class="diagram">
-              <h3>{d.title}</h3>
-              <div class="render" data-code={d.code} role="img" aria-label={t.diagramCaptions[d.id]}>{ui.loadingDiagram}</div>
-              <figcaption class="hint">{t.diagramCaptions[d.id]}</figcaption>
-              <details class="src-toggle"><summary>{ui.viewSource}</summary><pre class="code"><code>{d.code}</code></pre></details>
-            </figure>
-          ))}
-        </div>
-      </section>
-
       <section id="skills" class="reveal">
         <h2>{ui.skills}</h2>
         <div class="skills">
@@ -210,15 +210,21 @@ const [firstName, ...rest] = shortName.split(' ');
 
       <section id="education" class="reveal">
         <h2>{ui.education}</h2>
+        <div class="edu-grid">
+        <div>
         <ul class="plain">
           {t.education.map((e) => (
             <li><strong>{e.title}</strong><span class="co">{e.place} · {e.period}</span></li>
           ))}
         </ul>
-        <h3>{ui.certifications}</h3>
+        </div>
+        <div>
+        <h3 class="first">{ui.certifications}</h3>
         <ul class="tags">{certifications.map((c) => <li><span class="chip static">{c}</span></li>)}</ul>
         <h3>{ui.languages}</h3>
         <ul class="tags">{t.languages.map(([l, lvl]) => <li><span class="chip static">{l} · {lvl}</span></li>)}</ul>
+        </div>
+        </div>
       </section>
 
       <section id="contact" class="reveal">

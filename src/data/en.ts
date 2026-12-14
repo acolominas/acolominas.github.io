@@ -6,11 +6,10 @@ export const en: Content = {
   title: 'Arnau Colominas Illa · Senior Platform Engineer',
   description: 'Senior Platform Engineer in Barcelona. I build cloud platforms that are boring to operate: reliable, observable and safe to change.',
   tagline: 'I build cloud platforms that are boring to operate: reliable, observable and safe to change.',
-  intro: 'Currently SRE at MAU (Leadtech Group), working with Google Cloud, AWS and GitHub: Terraform, CI/CD, observability and AI-assisted operations.',
+  intro: 'SRE at MAU (Leadtech Group) · Google Cloud, AWS, Terraform and AI-assisted operations.',
   location: 'Barcelona, Spain',
   about: [
-    "I'm a Site Reliability Engineer at MAU (Leadtech Group), where Google Cloud is the primary cloud alongside AWS and GitHub. I design and review infrastructure with Terraform, enforce read-only plan validation in CI, run GitHub Actions pipelines with Workload Identity Federation, and own observability and IAM hygiene with Datadog EU, Cloud Logging and least-privilege access.",
-    "Before MAU I spent three years on Revup Payments, Leadtech's cloud-native payment platform. I helped move to a multi-account AWS architecture aligned with PCI DSS, migrated IAM to AWS IAM Identity Center with Microsoft Entra ID, and automated infrastructure with Terraform, Kubernetes and Docker.",
+    "My background is AWS and platform engineering. I spent three years on Revup Payments, Leadtech's cloud-native payment platform. I helped move to a multi-account AWS architecture aligned with PCI DSS, migrated IAM to AWS IAM Identity Center with Microsoft Entra ID, and automated infrastructure with Terraform, Kubernetes and Docker.",
     'I care about platforms the next engineer can understand in a week: documented, automated and predictable under pressure.',
   ],
   projects: [
