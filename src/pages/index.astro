@@ -1,0 +1,21 @@
+---
+import { siteUrl } from '../data';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Arnau Colominas Illa</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={`${siteUrl}/en/`} />
+    <noscript><meta http-equiv="refresh" content="0;url=/en/" /></noscript>
+    <script is:inline>
+      var l = (navigator.language || 'en').slice(0, 2).toLowerCase();
+      location.replace('/' + (l === 'es' || l === 'ca' ? l : 'en') + '/');
+    </script>
+  </head>
+  <body>
+    <p><a href="/en/">English</a> · <a href="/es/">Español</a> · <a href="/ca/">Català</a></p>
+  </body>
+</html>

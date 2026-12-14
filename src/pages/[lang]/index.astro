@@ -1,0 +1,10 @@
+---
+import Page from '../../components/Page.astro';
+import { langs, type Lang } from '../../data';
+
+export function getStaticPaths() {
+  return langs.map((lang) => ({ params: { lang } }));
+}
+const { lang } = Astro.params;
+---
+<Page lang={lang as Lang} />

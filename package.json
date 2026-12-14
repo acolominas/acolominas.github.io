@@ -1,0 +1,18 @@
+{
+  "name": "acolominas-site",
+  "type": "module",
+  "private": true,
+  "version": "2.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "design:check": "astro build && impeccable detect dist/index.html"
+  },
+  "dependencies": {
+    "astro": "^7.5.1"
+  },
+  "devDependencies": {
+    "impeccable": "^4.13.11"
+  }
+}
