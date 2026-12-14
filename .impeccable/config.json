@@ -1,8 +1,6 @@
 {
   "detector": {
-    "ignoreRules": [
-      "em-dash-overuse"
-    ],
+    "ignoreRules": [],
     "ignoreFiles": [],
     "ignoreValues": []
   }

@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import { existsSync } from 'node:fs';
-import { content, jobs, skills, diagrams, certifications, links, name, shortName, initials, siteUrl, langs, langNames, type Lang } from '../data';
+import { content, jobs, skills, certifications, links, name, shortName, initials, siteUrl, langs, langNames, type Lang } from '../data';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -32,7 +32,7 @@ const ld = {
 };
 const norm = (s: string) => s.toLowerCase();
 const i18n = {
-  loading: ui.loadingDiagram, diagramError: ui.diagramError, filterHint: ui.filterHint, filterOne: ui.filterOne, filterMany: ui.filterMany,
+  filterHint: ui.filterHint, filterOne: ui.filterOne, filterMany: ui.filterMany,
   invalid: ui.formInvalid, notConfigured: ui.formNotConfigured, sending: ui.sending, sent: ui.sent, error: ui.formError, network: ui.formNetwork, subject: ui.mailSubject,
 };
 const [firstName, ...rest] = shortName.split(' ');
@@ -67,8 +67,6 @@ const [firstName, ...rest] = shortName.split(' ');
         <span class="who-name">{shortName}</span>
       </a>
       <nav aria-label="Primary" class="links">
-        <a href="#projects">{ui.nav.projects}</a>
-        <a href="#architecture">{ui.nav.architecture}</a>
         <a href="#experience">{ui.nav.experience}</a>
         <a href="#skills">{ui.nav.skills}</a>
         {posts.length > 0 && <a href="#writing">{ui.nav.writing}</a>}
@@ -110,35 +108,6 @@ const [firstName, ...rest] = shortName.split(' ');
       <section id="about" class="reveal">
         <h2>{ui.about}</h2>
         <div class="prose">{t.about.map((p) => <p>{p}</p>)}</div>
-      </section>
-
-      <section id="projects" class="reveal">
-        <h2>{ui.projects}</h2>
-        <div class="cards">
-          {t.projects.map((p) => (
-            <article class="card">
-              <h3>{p.name}</h3>
-              <p>{p.summary}</p>
-              <ul class="tags">{p.tags.map((x) => <li>{x}</li>)}</ul>
-              {p.href && <a class="more" href={p.href}>{ui.nav.architecture} →</a>}
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section id="architecture" class="reveal">
-        <h2>{ui.architecture}</h2>
-        <p class="hint">{ui.architectureHint}</p>
-        <div class="diagrams">
-          {diagrams.map((d) => (
-            <figure class="diagram">
-              <h3>{d.title}</h3>
-              <div class="render" data-code={d.code} role="img" aria-label={t.diagramCaptions[d.id]}>{ui.loadingDiagram}</div>
-              <figcaption class="hint">{t.diagramCaptions[d.id]}</figcaption>
-              <details class="src-toggle"><summary>{ui.viewSource}</summary><pre class="code"><code>{d.code}</code></pre></details>
-            </figure>
-          ))}
-        </div>
       </section>
 
       <section id="experience" class="reveal">
@@ -250,45 +219,11 @@ const [firstName, ...rest] = shortName.split(' ');
       const T = JSON.parse(document.getElementById('i18n')!.textContent!);
       const fmt = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k]));
 
-      // diagrams (Mermaid is loaded lazily, only when the section is near the viewport)
-      let mermaid: any = null;
-      let n = 0;
-      const css = (v: string) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-      async function drawDiagrams() {
-        if (!mermaid) return;
-        mermaid.initialize({
-          startOnLoad: false,
-          securityLevel: 'strict',
-          theme: 'base',
-          fontFamily: css('--mono'),
-          themeVariables: {
-            background: css('--card'), primaryColor: css('--card'), primaryTextColor: css('--fg'),
-            primaryBorderColor: css('--accent'), lineColor: css('--muted'), secondaryColor: css('--hl'),
-            tertiaryColor: css('--bg'), clusterBkg: css('--bg'), clusterBorder: css('--line'),
-            edgeLabelBackground: css('--card'), textColor: css('--fg'),
-          },
-        });
-        for (const el of document.querySelectorAll<HTMLElement>('.diagram .render')) {
-          try {
-            const { svg } = await mermaid.render('mmd' + n++, el.dataset.code!);
-            el.innerHTML = svg;
-          } catch { el.textContent = T.diagramError; }
-        }
-      }
-      const dio = new IntersectionObserver(async (es) => {
-        if (!es.some((e) => e.isIntersecting)) return;
-        dio.disconnect();
-        mermaid = (await import('mermaid')).default;
-        drawDiagrams();
-      }, { rootMargin: '400px' });
-      dio.observe(document.getElementById('architecture')!);
-
       // theme
       const root = document.documentElement;
       document.getElementById('theme')!.addEventListener('click', () => {
         root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
         localStorage.setItem('theme', root.dataset.theme);
-        drawDiagrams();
       });
 
       // skill filter

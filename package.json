@@ -10,8 +10,7 @@
     "design:check": "astro build && impeccable detect dist/index.html"
   },
   "dependencies": {
-    "astro": "^7.5.1",
-    "mermaid": "^12.4.1"
+    "astro": "^7.5.1"
   },
   "devDependencies": {
     "impeccable": "^4.13.11"

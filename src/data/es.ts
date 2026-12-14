@@ -12,21 +12,6 @@ export const es: Content = {
     'Mi base es AWS y platform engineering. Pasé tres años en Revup Payments, la plataforma de pagos cloud-native de Leadtech. Ayudé a migrar a una arquitectura AWS multicuenta alineada con PCI DSS, migré IAM a AWS IAM Identity Center con Microsoft Entra ID y automaticé la infraestructura con Terraform, Kubernetes y Docker.',
     'Me importan las plataformas que el siguiente ingeniero puede entender en una semana: documentadas, automatizadas y predecibles bajo presión.',
   ],
-  projects: [
-    {
-      id: 'maupilot',
-      name: 'MauPilot',
-      summary: 'Una capa de SRE asistida por IA construida sobre Kilo: agentes acotados por proyecto para GCP, AWS y GitHub, de solo lectura por defecto y con aprobación humana para cada escritura. Reduce trabajo repetitivo y acorta el camino de la alerta a la evidencia.',
-      tags: ['AI for DevOps', 'Google Cloud', 'AWS', 'GitHub', 'SRE'],
-      href: '#architecture',
-    },
-    {
-      id: 'site',
-      name: 'Esta web',
-      summary: 'Un sitio estático hecho con Astro y desplegado en GitHub Pages con GitHub Actions. Tres idiomas, un filtro de skills que conecta la experiencia con las tecnologías, diagramas de arquitectura como código y un formulario de contacto sin backend.',
-      tags: ['Astro', 'Mermaid', 'GitHub Actions', 'GitHub Pages'],
-    },
-  ],
   jobs: {
     mau: {
       role: 'Site Reliability Engineer',
@@ -102,13 +87,9 @@ export const es: Content = {
     ['Español', 'Nativo'],
     ['Catalán', 'Nativo'],
   ],
-  diagramCaptions: {
-    infra: 'Cada cambio de infraestructura se valida en modo solo lectura en CI antes de que una persona lo aplique.',
-    maupilot: 'MauPilot: SRE asistido por IA, de solo lectura por defecto y con aprobación humana para cada escritura.',
-  },
   ui: {
     greeting: 'Hola, soy',
-    nav: { experience: 'Experiencia', projects: 'Proyectos', architecture: 'Arquitectura', skills: 'Skills', writing: 'Artículos', education: 'Formación', contact: 'Contacto' },
+    nav: { experience: 'Experiencia', skills: 'Skills', writing: 'Artículos', education: 'Formación', contact: 'Contacto' },
     toggleTheme: 'Cambiar entre tema claro y oscuro',
     language: 'Idioma',
     downloadCv: 'Descargar CV',
@@ -120,12 +101,6 @@ export const es: Content = {
     filterMany: '{n} puestos que usan «{skill}».',
     clearFilter: 'Quitar filtro',
     highlights: 'Logros',
-    projects: 'Proyectos',
-    architecture: 'Arquitectura',
-    architectureHint: 'Diagramas como código, renderizados con Mermaid.',
-    viewSource: 'ver código',
-    loadingDiagram: 'Cargando diagrama…',
-    diagramError: 'No se pudo renderizar el diagrama. Mira el código de abajo.',
     skills: 'Skills',
     writing: 'Artículos',
     moreOnDev: 'Más en dev.to →',

@@ -12,21 +12,6 @@ export const en: Content = {
     "My background is AWS and platform engineering. I spent three years on Revup Payments, Leadtech's cloud-native payment platform. I helped move to a multi-account AWS architecture aligned with PCI DSS, migrated IAM to AWS IAM Identity Center with Microsoft Entra ID, and automated infrastructure with Terraform, Kubernetes and Docker.",
     'I care about platforms the next engineer can understand in a week: documented, automated and predictable under pressure.',
   ],
-  projects: [
-    {
-      id: 'maupilot',
-      name: 'MauPilot',
-      summary: "An AI-assisted SRE layer built on Kilo: project-scoped agents for GCP, AWS and GitHub, read-only by default and human-approved for every write. It cuts toil and shortens the path from alert to evidence.",
-      tags: ['AI for DevOps', 'Google Cloud', 'AWS', 'GitHub', 'SRE'],
-      href: '#architecture',
-    },
-    {
-      id: 'site',
-      name: 'This website',
-      summary: 'A static site built with Astro and deployed to GitHub Pages with GitHub Actions. Three languages, a skill filter that links experience to technologies, architecture diagrams as code and a contact form with no backend.',
-      tags: ['Astro', 'Mermaid', 'GitHub Actions', 'GitHub Pages'],
-    },
-  ],
   jobs: {
     mau: {
       role: 'Site Reliability Engineer',
@@ -102,13 +87,9 @@ export const en: Content = {
     ['Spanish', 'Native'],
     ['Catalan', 'Native'],
   ],
-  diagramCaptions: {
-    infra: 'Every infrastructure change is validated read-only in CI before a human applies it.',
-    maupilot: 'MauPilot: AI-assisted SRE, read-only by default and human-approved for every write.',
-  },
   ui: {
     greeting: "Hi, I'm",
-    nav: { experience: 'Experience', projects: 'Projects', architecture: 'Architecture', skills: 'Skills', writing: 'Writing', education: 'Education', contact: 'Contact' },
+    nav: { experience: 'Experience', skills: 'Skills', writing: 'Writing', education: 'Education', contact: 'Contact' },
     toggleTheme: 'Toggle light and dark theme',
     language: 'Language',
     downloadCv: 'Download CV',
@@ -120,12 +101,6 @@ export const en: Content = {
     filterMany: '{n} roles using “{skill}”.',
     clearFilter: 'Clear filter',
     highlights: 'Highlights',
-    projects: 'Projects',
-    architecture: 'Architecture',
-    architectureHint: 'Diagrams as code, rendered with Mermaid.',
-    viewSource: 'view source',
-    loadingDiagram: 'Loading diagram…',
-    diagramError: 'Could not render the diagram. See the source below.',
     skills: 'Skills',
     writing: 'Writing',
     moreOnDev: 'More on dev.to →',

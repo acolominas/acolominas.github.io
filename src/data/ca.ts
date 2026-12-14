@@ -12,21 +12,6 @@ export const ca: Content = {
     "La meva base és AWS i platform engineering. Vaig passar tres anys a Revup Payments, la plataforma de pagaments cloud-native de Leadtech. Vaig ajudar a migrar a una arquitectura AWS multicompte alineada amb PCI DSS, vaig migrar IAM a AWS IAM Identity Center amb Microsoft Entra ID i vaig automatitzar la infraestructura amb Terraform, Kubernetes i Docker.",
     'Em preocupen les plataformes que el següent enginyer pot entendre en una setmana: documentades, automatitzades i previsibles sota pressió.',
   ],
-  projects: [
-    {
-      id: 'maupilot',
-      name: 'MauPilot',
-      summary: "Una capa de SRE assistida per IA construïda sobre Kilo: agents acotats per projecte per a GCP, AWS i GitHub, de només lectura per defecte i amb aprovació humana per a cada escriptura. Redueix feina repetitiva i escurça el camí de l'alerta a l'evidència.",
-      tags: ['AI for DevOps', 'Google Cloud', 'AWS', 'GitHub', 'SRE'],
-      href: '#architecture',
-    },
-    {
-      id: 'site',
-      name: 'Aquesta web',
-      summary: "Un lloc estàtic fet amb Astro i desplegat a GitHub Pages amb GitHub Actions. Tres idiomes, un filtre de skills que connecta l'experiència amb les tecnologies, diagrames d'arquitectura com a codi i un formulari de contacte sense backend.",
-      tags: ['Astro', 'Mermaid', 'GitHub Actions', 'GitHub Pages'],
-    },
-  ],
   jobs: {
     mau: {
       role: 'Site Reliability Engineer',
@@ -102,13 +87,9 @@ export const ca: Content = {
     ['Castellà', 'Natiu'],
     ['Català', 'Natiu'],
   ],
-  diagramCaptions: {
-    infra: "Cada canvi d'infraestructura es valida en mode només lectura a CI abans que una persona l'apliqui.",
-    maupilot: 'MauPilot: SRE assistit per IA, de només lectura per defecte i amb aprovació humana per a cada escriptura.',
-  },
   ui: {
     greeting: 'Hola, sóc',
-    nav: { experience: 'Experiència', projects: 'Projectes', architecture: 'Arquitectura', skills: 'Skills', writing: 'Articles', education: 'Formació', contact: 'Contacte' },
+    nav: { experience: 'Experiència', skills: 'Skills', writing: 'Articles', education: 'Formació', contact: 'Contacte' },
     toggleTheme: 'Canvia entre tema clar i fosc',
     language: 'Idioma',
     downloadCv: 'Descarrega el CV',
@@ -120,12 +101,6 @@ export const ca: Content = {
     filterMany: '{n} llocs que utilitzen «{skill}».',
     clearFilter: 'Treu el filtre',
     highlights: 'Assoliments',
-    projects: 'Projectes',
-    architecture: 'Arquitectura',
-    architectureHint: 'Diagrames com a codi, renderitzats amb Mermaid.',
-    viewSource: 'veure codi',
-    loadingDiagram: 'Carregant diagrama…',
-    diagramError: "No s'ha pogut renderitzar el diagrama. Mira el codi de sota.",
     skills: 'Skills',
     writing: 'Articles',
     moreOnDev: 'Més a dev.to →',

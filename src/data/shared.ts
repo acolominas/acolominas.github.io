@@ -68,34 +68,6 @@ export const skills: Record<string, string[]> = {
   languages: ['Python', 'Bash', 'AI for DevOps', 'Kilo'],
 };
 
-export const diagrams = [
-  {
-    id: 'infra',
-    title: 'infra-change.mmd',
-    code: `flowchart LR
-  PR[Pull request] --> CI
-  subgraph CI[GitHub Actions]
-    direction TB
-    L[fmt · TFLint · Checkov] --> P[terraform plan<br/>read-only]
-  end
-  CI -. Workload Identity Federation .-> C[(GCP · AWS)]
-  P --> R{Human review}
-  R -->|approved| A[terraform apply]
-  A --> C`,
-  },
-  {
-    id: 'maupilot',
-    title: 'maupilot.mmd',
-    code: `flowchart LR
-  AL[Alert] --> AG[MauPilot agent<br/>project-scoped]
-  AG -->|read-only| S[GCP · AWS · GitHub]
-  S --> E[Evidence]
-  E --> H[Engineer]
-  AG -->|proposes change| H
-  H -->|approves| W[Change applied]`,
-  },
-];
-
 export const certifications = ['GitOps Fundamentals', 'GitOps at Scale', 'Commvault Certified Professional'];
 
 export type JobText = { role: string; period: string; summary?: string; highlights?: string[] };
@@ -109,15 +81,13 @@ export type Content = {
   intro: string;
   location: string;
   about: string[];
-  projects: { id: string; name: string; summary: string; tags: string[]; href?: string }[];
   jobs: Record<string, JobText>;
   skillGroups: Record<string, string>;
   education: { title: string; place: string; period: string }[];
   languages: [string, string][];
-  diagramCaptions: Record<string, string>;
   ui: {
     greeting: string;
-    nav: { experience: string; projects: string; architecture: string; skills: string; writing: string; education: string; contact: string };
+    nav: { experience: string; skills: string; writing: string; education: string; contact: string };
     toggleTheme: string;
     language: string;
     downloadCv: string;
@@ -129,12 +99,6 @@ export type Content = {
     filterMany: string;
     clearFilter: string;
     highlights: string;
-    projects: string;
-    architecture: string;
-    architectureHint: string;
-    viewSource: string;
-    loadingDiagram: string;
-    diagramError: string;
     skills: string;
     writing: string;
     moreOnDev: string;
